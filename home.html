@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(150deg, #77804a 40%, #1f2701 30%, #7b884d 55%);
+        }
+
+        .screen {
+            display: flex;
+            cursor: pointer;
+            justify-content: center;
+            color: beige;
+            width: 300px;
+            height: 390px;
+            background: rgb(34, 63, 17);
+            border-radius: 10px;
+            box-shadow: 10px 10px 10px -5px black;
+        }
+
+        input {
+            margin: 20px;
+            height: 60px;
+            width: 250px;
+            border-radius: 15px;
+            border: none;
+        }
+        .container{
+            display: flex;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+            gap: 10px;
+            justify-content: center;
+            
+        }
+        button{
+            flex: 0 0 calc(25% - 20px);
+            border-radius: 50%;
+            border: none;
+            height: 30px;
+            cursor: pointer;
+            box-sizing: border-box;
+            margin: 0;
+            
+            
+            
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="screen">
+
+        <div class="parent">
+
+            <input type="text" id="screen">
+            <div class="container">
+
+                <button onclick="clearscreen()" class="clear">C</button>
+                <button onclick="insertBracket()">()</button>
+                <button onclick="appendValue('%')">%</button>
+                <button onclick="appendValue('/')">/</button>
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button onclick="appendValue('*')">*</button>
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button onclick="appendValue('-')">-</button>
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button onclick="appendValue('+')">+</button>
+                <button onclick="backspace()" class="backspace">⌫</button>
+                <button onclick="appendValue('0')" class="zero">0</button>
+                <button onclick="appendValue('.')" class="point">.</button>
+                <button onclick="calculate()" class="equal">=</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById("screen");
+        let resultShown = false;
+
+        function appendValue(value){
+            let oparators = ['*', '/', '+', '-'];
+            let lastChar = screen.value.slice(-1);
+
+            if(screen.value === "" && oparators.includes(value)){
+                return;
+            }
+            
+
+            if(oparators.includes(lastChar) && oparators.includes(value)){
+                return;
+            }
+            
+
+            screen.value += value;
+        }
+
+        function backspace(){
+            screen.value = screen.value.slice(0, -1);
+        }
+
+        function clearscreen(){
+            screen.value = "";
+            resultShown = false;
+
+        }
+
+        let openBracket = false;
+        function insertBracket(){
+            let lastChar = screen.value.slice(-1);
+            if(screen.value === "" || ['*', '/', '+', '-'].includes(lastChar)){
+                screen.value += "(";
+                openBracket = true;
+            }
+            else if(openBracket){
+                screen.value += ")";
+                openBracket = false;
+            }
+            else{
+                screen.value += "*(";
+                openBracket = true;
+            }
+        }
+
+        function calculate(){
+            try{
+                let result = eval(screen.value);
+                screen.value = result;
+            }
+            catch{
+                screen.value = "Error";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
